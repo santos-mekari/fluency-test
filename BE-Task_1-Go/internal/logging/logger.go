@@ -40,6 +40,11 @@ func WithRequestContext(ctx context.Context, requestID string, traceID string) c
 	return context.WithValue(ctx, requestContextKey{}, RequestContext{RequestID: requestID, TraceID: traceID})
 }
 
+func GetRequestContext(ctx context.Context) (RequestContext, bool) {
+	rc, ok := ctx.Value(requestContextKey{}).(RequestContext)
+	return rc, ok
+}
+
 func (logger *JSONLogger) Info(ctx context.Context, event string, fields map[string]any) {
 	logger.write(ctx, logger.stdout, "info", event, fields)
 }

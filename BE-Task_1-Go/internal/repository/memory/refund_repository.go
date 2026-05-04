@@ -36,6 +36,10 @@ func (repository *RefundRepository) FindByID(_ context.Context, refundID string)
 	return refund, found, nil
 }
 
+func (repository *RefundRepository) NextID(_ context.Context) string {
+	return repository.store.NextRefundID()
+}
+
 func (repository *RefundRepository) ListAll(_ context.Context) ([]entities.Refund, error) {
 	repository.store.mu.RLock()
 	defer repository.store.mu.RUnlock()

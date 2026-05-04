@@ -24,6 +24,7 @@ func NewRouter(dependencies Dependencies) stdhttp.Handler {
 
 	mux := stdhttp.NewServeMux()
 	mux.HandleFunc("GET /healthz", handler.handleHealth)
+	mux.HandleFunc("POST /api/v1/refunds", handler.handleCreateRefund)
 
 	return middleware.RequestContext(mux)
 }

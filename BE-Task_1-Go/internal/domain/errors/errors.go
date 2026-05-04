@@ -13,36 +13,51 @@ const (
 	CodeProcessing     Code = "processing_error"
 )
 
+type ErrorCode string
+
+const (
+	ErrCodeUnauthorized         ErrorCode = "UNAUTHORIZED"
+	ErrCodeValidationFailed     ErrorCode = "VALIDATION_FAILED"
+	ErrCodeInvalidReasonHTML    ErrorCode = "INVALID_REASON_HTML"
+	ErrCodeInvalidOverrideToken ErrorCode = "INVALID_OVERRIDE_TOKEN"
+	ErrCodePurchaseNotFound     ErrorCode = "PURCHASE_NOT_FOUND"
+	ErrCodeRegionMismatch       ErrorCode = "REGION_MISMATCH"
+	ErrCodeOverrideNotAllowed   ErrorCode = "OVERRIDE_NOT_ALLOWED"
+	ErrCodeRoleLimitExceeded    ErrorCode = "ROLE_LIMIT_EXCEEDED"
+	ErrCodeDigitalWindowExpired ErrorCode = "DIGITAL_WINDOW_EXPIRED"
+)
+
 type AppError struct {
-	Code    Code
-	Message string
-	Status  int
+	Code      Code
+	ErrorCode ErrorCode
+	Message   string
+	Status    int
 }
 
 func (e *AppError) Error() string {
 	return fmt.Sprintf("%s: %s", e.Code, e.Message)
 }
 
-func NewValidation(message string) *AppError {
-	return &AppError{Code: CodeValidation, Message: message, Status: 400}
+func NewValidation(errorCode ErrorCode, message string) *AppError {
+	return &AppError{Code: CodeValidation, ErrorCode: errorCode, Message: message, Status: 400}
 }
 
 func NewUnauthorized(message string) *AppError {
-	return &AppError{Code: CodeUnauthorized, Message: message, Status: 401}
+	return &AppError{Code: CodeUnauthorized, ErrorCode: ErrCodeUnauthorized, Message: message, Status: 401}
 }
 
-func NewForbidden(message string) *AppError {
-	return &AppError{Code: CodeForbidden, Message: message, Status: 403}
+func NewForbidden(errorCode ErrorCode, message string) *AppError {
+	return &AppError{Code: CodeForbidden, ErrorCode: errorCode, Message: message, Status: 403}
 }
 
-func NewNotFound(message string) *AppError {
-	return &AppError{Code: CodeNotFound, Message: message, Status: 404}
+func NewNotFound(errorCode ErrorCode, message string) *AppError {
+	return &AppError{Code: CodeNotFound, ErrorCode: errorCode, Message: message, Status: 404}
 }
 
-func NewPolicyRejected(message string) *AppError {
-	return &AppError{Code: CodePolicyRejected, Message: message, Status: 422}
+func NewPolicyRejected(errorCode ErrorCode, message string) *AppError {
+	return &AppError{Code: CodePolicyRejected, ErrorCode: errorCode, Message: message, Status: 422}
 }
 
 func NewProcessing(message string) *AppError {
-	return &AppError{Code: CodeProcessing, Message: message, Status: 500}
+	return &AppError{Code: CodeProcessing, ErrorCode: ErrorCode(CodeProcessing), Message: message, Status: 500}
 }
